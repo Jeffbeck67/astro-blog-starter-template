@@ -1,67 +1,54 @@
----
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
----
-
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#211c18" />
+		<meta name="description" content="Jeff à vélo." />
+		<title>jeffavelo.com</title>
 	</head>
 	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				<a class="jellyfin-link" href="/jellyfin/" lang="fr">Accès invités Jellyfin</a>
-			</p>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+		<main class="cover">
+			<picture>
+				<source media="(max-width: 640px)" srcset="/jeffavelo-cover-mobile.webp" />
+				<img src="/jeffavelo-cover.webp" width="2048" height="1542"
+					alt="Un vélo de voyage au bord d’une route enneigée, dans la lumière dorée du soir."
+					fetchpriority="high" />
+			</picture>
+			<div class="intro">
+				<h1>jeffavelo<span>.com</span></h1>
+				<a class="jellyfin" href="/jellyfin/">Accès invités Jellyfin <span aria-hidden="true">↗</span></a>
+			</div>
 		</main>
-		<Footer />
 	</body>
 </html>
 
 <style>
-	.jellyfin-link {
-		display: inline-block;
-		padding: 0.6em 1em;
-		border: 2px solid currentColor;
-		border-radius: 0.5rem;
-		font-weight: 700;
+	:global(html) { color-scheme: dark; }
+	:global(body) { margin: 0; background: #211c18; }
+	.cover { isolation: isolate; position: relative; min-height: 100vh; min-height: 100svh; color: #fffaf0; }
+	.cover picture, .cover img, .cover::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.cover picture { z-index: -2; }
+	.cover img { display: block; object-fit: cover; object-position: 66% 52%; }
+	.cover::after {
+		content: ""; z-index: -1;
+		background: linear-gradient(180deg, #191614b8 0%, #21191378 26%, transparent 62%);
+		pointer-events: none;
 	}
-	.jellyfin-link:focus-visible {
-		outline: 2px solid currentColor;
-		outline-offset: 3px;
+	.intro { padding: clamp(2.4rem, 8svh, 6.5rem) 6vw 3rem; text-align: center; }
+	h1 { margin: 0 0 1.2rem; font: 400 clamp(3rem, 10.4vw, 8.5rem)/0.98 Georgia, serif; letter-spacing: -.075em; text-shadow: 0 2px 24px #19120f68; }
+	h1 span { font-size: .59em; letter-spacing: -.055em; font-style: italic; }
+	.jellyfin {
+		display: inline-flex; gap: .75rem; align-items: center; justify-content: center;
+		min-height: 44px; box-sizing: border-box; padding: .45rem 1.15rem;
+		border: 1px solid #fffaf099; border-radius: 100px;
+		background: #211c18c9; color: #fffaf0; text-decoration: none;
+		font: 600 .85rem/1.3 system-ui, sans-serif;
+	}
+	.jellyfin:hover { background: #fffaf0; color: #211c18; }
+	.jellyfin:focus-visible { outline: 2px solid #fffaf0; outline-offset: 4px; }
+	@media (max-width: 640px) {
+		.cover img { object-position: 67% 55%; }
+		.cover::after { background: linear-gradient(180deg, #191614ba, #21191370 29%, transparent 60%); }
 	}
 </style>
