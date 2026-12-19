@@ -15,6 +15,9 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 		<main>
 			<h1>🧑‍🚀 Hello, Astronaut!</h1>
 			<p>
+				<a class="jellyfin-link" href="/jellyfin/" lang="fr">Accès invités Jellyfin</a>
+			</p>
+			<p>
 				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
 				template serves as a lightweight, minimally-styled starting point for anyone looking to build
 				a personal website, blog, or portfolio with Astro.
@@ -48,3 +51,17 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.jellyfin-link {
+		display: inline-block;
+		padding: 0.6em 1em;
+		border: 2px solid currentColor;
+		border-radius: 0.5rem;
+		font-weight: 700;
+	}
+	.jellyfin-link:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+</style>
